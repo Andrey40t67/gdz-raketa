@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ракета-Шпора — мемный сервис подготовки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="starfield" aria-hidden="true"></div>
+    <header class="topbar glass reveal">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🚀</span>
+        <div>
+          <h1>Ракета-Шпора</h1>
+          <p>Сервис подготовки с подколами, а не точная копия чужих сайтов 😎</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="themeToggle" class="btn ghost">Тёмная тема</button>
+        <button id="chaosToggle" class="btn danger">Режим «Паника перед уроком»</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero reveal">
+        <div>
+          <h2>Не списывание, а «тактическое повторение под давлением»</h2>
+          <p>
+            Выбери предмет, найди тему, реши мини-квиз и получи «ракетный» план, чтобы
+            не завалить контрольную.
+          </p>
+          <div class="hero-ctas">
+            <button id="surpriseMe" class="btn">Случайная тема</button>
+            <button id="openCoach" class="btn ghost">AI-Тренер (локальный)</button>
+          </div>
+        </div>
+        <aside class="ad-card pulse">
+          <small>Пародия на рекламу</small>
+          <h3>🔥 «Курс: как не паниковать за 5 минут»</h3>
+          <p>Промокод <strong>NE-SPISYVAY</strong> даёт +100 к спокойствию.</p>
+          <button class="btn tiny">Получить «ничего» бесплатно</button>
+        </aside>
+      </section>
+
+      <section class="controls glass reveal">
+        <label>
+          Поиск по темам
+          <input id="searchInput" type="search" placeholder="например: квадратные уравнения" />
+        </label>
+        <label>
+          Класс
+          <select id="gradeFilter">
+            <option value="all">Все</option>
+          </select>
+        </label>
+        <label>
+          Предмет
+          <select id="subjectFilter">
+            <option value="all">Все</option>
+          </select>
+        </label>
+        <label>
+          Сложность
+          <select id="difficultyFilter">
+            <option value="all">Любая</option>
+            <option value="easy">Легко</option>
+            <option value="medium">Норм</option>
+            <option value="hard">Жёстко</option>
+          </select>
+        </label>
+      </section>
+
+      <section>
+        <div class="section-head reveal">
+          <h3>База тем</h3>
+          <p id="resultCount"></p>
+        </div>
+        <div id="topicGrid" class="topic-grid"></div>
+      </section>
+
+      <section class="widgets">
+        <article class="widget glass reveal">
+          <h3>Квиз «Соберись, легенда»</h3>
+          <p id="quizQuestion">Нажми старт, чтобы проверить себя.</p>
+          <div class="quiz-actions">
+            <div id="quizOptions"></div>
+            <button id="quizStart" class="btn">Старт</button>
+          </div>
+          <p id="quizResult"></p>
+        </article>
+
+        <article class="widget glass reveal">
+          <h3>Таймер «до звонка»</h3>
+          <div id="timerDisplay" class="timer">15:00</div>
+          <div class="timer-actions">
+            <button data-minutes="5" class="btn tiny timer-btn">5 мин</button>
+            <button data-minutes="15" class="btn tiny timer-btn">15 мин</button>
+            <button data-minutes="30" class="btn tiny timer-btn">30 мин</button>
+            <button id="timerPause" class="btn ghost tiny">Пауза</button>
+          </div>
+        </article>
+
+        <article class="widget glass reveal">
+          <h3>Генератор отмазок (шуточный)</h3>
+          <p id="excuseOutput">Нажми кнопку и получи легендарную фразу.</p>
+          <button id="excuseBtn" class="btn">Сгенерировать</button>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="coachDialog" class="coach">
+      <h3>AI-Тренер «Соберись»</h3>
+      <p>
+        Я не помогаю списывать. Но могу дать план, как быстро повторить тему за 10 минут.
+      </p>
+      <label>
+        Введи тему
+        <input id="coachInput" type="text" placeholder="Например: законы Ньютона" />
+      </label>
+      <button id="coachGenerate" class="btn">Сгенерировать план</button>
+      <ul id="coachPlan"></ul>
+      <button id="coachClose" class="btn ghost">Закрыть</button>
+    </dialog>
+
+    <template id="topicCardTemplate">
+      <article class="topic-card reveal">
+        <div class="tags"></div>
+        <h4></h4>
+        <p class="description"></p>
+        <div class="card-actions">
+          <button class="btn tiny open-topic">Открыть шпаргалку</button>
+          <button class="btn ghost tiny add-favorite">⭐ В избранное</button>
+        </div>
+      </article>
+    </template>
+
+    <dialog id="topicDialog" class="topic-dialog">
+      <h3 id="dialogTitle"></h3>
+      <p id="dialogBody"></p>
+      <ul id="dialogBullets"></ul>
+      <button id="dialogClose" class="btn ghost">Закрыть</button>
+    </dialog>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
